@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Job Application</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        body {
+            background: #f0f2f5;
+            font-family: Arial, sans-serif;
+        }
+
+        .form-container {
+            max-width: 950px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+        }
+
+        .form-heading {
+            background: #493477;
+            color: white;
+            padding: 18px;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-control, .form-select {
+            border-radius: 6px;
+            padding: 10px;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #493477;
+            box-shadow: 0 0 5px rgba(73, 52, 119, 0.3);
+        }
+
+        .btn-submit {
+            background: #493477;
+            color: white;
+            padding: 10px 30px;
+        }
+
+        .btn-submit:hover {
+            background: #30204f;
+            color: white;
+        }
+
+        .btn-reset {
+            padding: 10px 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="form-container">
+
+        <div class="form-heading">
+            <h2>Job Application Form</h2>
+            <p class="mb-0">Enter your personal and professional details</p>
+        </div>
+
+        <form action="job" method="post">
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Applicant Name</label>
+                    <input type="text" name="applicantName" class="form-control" required>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" name="email" class="form-control" required>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Mobile Number</label>
+                    <input type="tel" name="mobileNumber" class="form-control">
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Alternate Mobile Number</label>
+                    <input type="tel" name="alternateMobileNumber" class="form-control">
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Date of Birth</label>
+                    <input type="date" name="dateOfBirth" class="form-control">
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Gender</label>
+                    <select name="gender" class="form-select">
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="col-12 mb-3">
+                    <label class="form-label">Address</label>
+                    <textarea name="address" class="form-control" rows="2"></textarea>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">City</label>
+                    <input type="text" name="city" class="form-control">
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">State</label>
+                    <input type="text" name="state" class="form-control">
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Qualification</label>
+                    <select name="qualification" class="form-select">
+                        <option value="">Select Qualification</option>
+                        <option value="Diploma">Diploma</option>
+                        <option value="Bachelor Degree">Bachelor Degree</option>
+                        <option value="Master Degree">Master Degree</option>
+                        <option value="PhD">PhD</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Specialization</label>
+                    <input type="text" name="specialization" class="form-control">
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Experience</label>
+                    <select name="experience" class="form-select">
+                        <option value="">Select Experience</option>
+                        <option value="Fresher">Fresher</option>
+                        <option value="1-2 Years">1-2 Years</option>
+                        <option value="3-5 Years">3-5 Years</option>
+                        <option value="Above 5 Years">Above 5 Years</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Applying Position</label>
+                    <input type="text" name="applyingPosition" class="form-control">
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Expected Salary</label>
+                    <input type="number" name="expectedSalary" class="form-control">
+                </div>
+
+                <div class="col-12 mb-3">
+                    <label class="form-label">Skills</label>
+                    <textarea name="skills" class="form-control" rows="3"
+                              placeholder="Enter your technical and professional skills"></textarea>
+                </div>
+
+            </div>
+
+            <div class="text-center mt-3">
+                <button type="submit" class="btn btn-submit me-2">
+                    Submit Application
+                </button>
+
+                <button type="reset" class="btn btn-secondary btn-reset">
+                    Reset
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

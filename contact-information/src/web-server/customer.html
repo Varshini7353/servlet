@@ -23,7 +23,7 @@
 
                 <div class="card-body">
 
-                    <form action="customer" method="post">
+                    <form action="customer" method="post" enctype="multipart/form-data">
 
                         <div class="mb-3">
                             <label for="customerName" class="form-label">Customer Name</label>
@@ -138,6 +138,19 @@
                             <label for="comments" class="form-label">Comments</label>
                             <textarea id="comments" name="comments"
                                       class="form-control" placeholder="Enter comments" required></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="file" class="form-label">
+                                Upload File (JPEG, TXT, PDF, DOCX)
+                            </label>
+
+                            <input type="file"
+                                   id="file"
+                                   name="file"
+                                   class="form-control"
+                                   accept=".jpg,.jpeg,.txt,.pdf,.docx"
+                                   required>
                         </div>
 
                         <div class="d-grid">

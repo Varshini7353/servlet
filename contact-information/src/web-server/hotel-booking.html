@@ -1,148 +1,240 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Hotel Room Booking</title>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hotel Booking Form</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
           rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(to right, #dbeafe, #eff6ff);
+            font-family: Arial, sans-serif;
+        }
+
+        .booking-container {
+            max-width: 750px;
+            margin: 50px auto;
+        }
+
+        .card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .card-header {
+            background: #0d6efd;
+            padding: 25px;
+        }
+
+        .card-body {
+            padding: 30px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-control, .form-select {
+            border-radius: 7px;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #0d6efd;
+            box-shadow: 0 0 5px rgba(13, 110, 253, 0.3);
+        }
+
+        .btn-primary {
+            background: #0d6efd;
+            border: none;
+            padding: 12px;
+            font-weight: bold;
+        }
+
+        .btn-primary:hover {
+            background: #084298;
+        }
+    </style>
 </head>
 
 <body>
-<div class="container mt-5 mb-5">
 
-    <h2 class="text-center mb-4">Hotel Room Booking Form</h2>
+<div class="container booking-container">
 
-    <form action="hotel" method="post" enctype="multipart/form-data">
+    <div class="card shadow-lg">
 
-        <div class="row">
+        <div class="card-header text-white text-center">
+            <h2>Hotel Booking Form</h2>
+            <p class="mb-0">Fill in your details to book your stay</p>
+        </div>
 
-            <div class="col-md-6 mb-3">
-                <label class="form-label">Guest Name</label>
-                <input type="text" name="guestName"
-                       class="form-control" required>
-            </div>
+        <div class="card-body">
 
-            <div class="col-md-6 mb-3">
-                <label class="form-label">Email</label>
-                <input type="email" name="email"
-                       class="form-control" required>
-            </div>
+            <form action="hotel" method="post" enctype="multipart/form-data">
 
-            <div class="col-md-6 mb-3">
-                <label class="form-label">Mobile Number</label>
-                <input type="tel" name="mobileNumber"
-                       class="form-control" required>
-            </div>
+                <div class="mb-3">
+                    <label class="form-label">Guest Name</label>
+                    <input type="text" name="guestName" class="form-control"
+                           placeholder="Enter guest name" required>
+                </div>
 
-            <div class="col-md-6 mb-3">
-                <label class="form-label">Alternate Mobile Number</label>
-                <input type="tel" name="alternateMobileNumber"
-                       class="form-control">
-            </div>
+                <div class="mb-3">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" name="email" class="form-control"
+                           placeholder="Enter email" required>
+                </div>
 
-            <div class="col-md-6 mb-3">
-                <label class="form-label">Gender</label>
-                <select name="gender" class="form-select" required>
-                    <option value="">Select Gender</option>
-                    <option value="Male">Male</option>
-                    <option value="Female">Female</option>
-                    <option value="Other">Other</option>
-                </select>
-            </div>
+                <div class="mb-3">
+                    <label class="form-label">Mobile Number</label>
+                    <input type="tel" name="mobileNumber" class="form-control"
+                           placeholder="Enter mobile number" required>
+                </div>
 
-            <div class="col-md-6 mb-3">
-                <label class="form-label">Date of Birth</label>
-                <input type="date" name="dateOfBirth"
-                       class="form-control" required>
-            </div>
+                <div class="mb-3">
+                    <label class="form-label">Alternate Mobile Number</label>
+                    <input type="tel" name="alternateMobileNumber" class="form-control"
+                           placeholder="Enter alternate mobile number" required>
+                </div>
 
-            <div class="col-md-12 mb-3">
-                <label class="form-label">Address</label>
-                <textarea name="address"
-                          class="form-control" required></textarea>
-            </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Check-in Date</label>
+                        <input type="date" name="checkInDate" class="form-control" required>
+                    </div>
 
-            <div class="col-md-6 mb-3">
-                <label class="form-label">City</label>
-                <input type="text" name="city"
-                       class="form-control" required>
-            </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Check-out Date</label>
+                        <input type="date" name="checkOutDate" class="form-control" required>
+                    </div>
+                </div>
 
-            <div class="col-md-6 mb-3">
-                <label class="form-label">State</label>
-                <input type="text" name="state"
-                       class="form-control" required>
-            </div>
+                <div class="mb-3">
+                    <label class="form-label">Room Type</label>
+                    <select name="roomType" class="form-select" required>
+                        <option value="">Select Room Type</option>
+                        <option value="Single">Single Room</option>
+                        <option value="Double">Double Room</option>
+                        <option value="Deluxe">Deluxe Room</option>
+                        <option value="Suite">Suite Room</option>
+                    </select>
+                </div>
 
-            <div class="col-md-6 mb-3">
-                <label class="form-label">Check In Date</label>
-                <input type="date" name="checkInDate"
-                       class="form-control" required>
-            </div>
+                <div class="mb-3">
+                    <label class="form-label">Number of Rooms</label>
+                    <input type="number" name="numberOfRooms" class="form-control"
+                           min="1" placeholder="Enter number of rooms" required>
+                </div>
 
-            <div class="col-md-6 mb-3">
-                <label class="form-label">Check Out Date</label>
-                <input type="date" name="checkOutDate"
-                       class="form-control" required>
-            </div>
+                <div class="mb-3">
+                    <label class="form-label">Number of Guests</label>
+                    <input type="number" name="numberOfGuests" class="form-control"
+                           min="1" placeholder="Enter total guests" required>
+                </div>
 
-            <div class="col-md-6 mb-3">
-                <label class="form-label">Room Type</label>
-                <select name="roomType" class="form-select" required>
-                    <option value="">Select Room Type</option>
-                    <option value="Single">Single</option>
-                    <option value="Double">Double</option>
-                    <option value="Deluxe">Deluxe</option>
-                    <option value="Suite">Suite</option>
-                </select>
-            </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Adults</label>
+                        <input type="number" name="adults" class="form-control"
+                               min="1" required>
+                    </div>
 
-            <div class="col-md-3 mb-3">
-                <label class="form-label">Number of Guests</label>
-                <input type="number" name="numberOfGuests"
-                       class="form-control" min="1" required>
-            </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Children</label>
+                        <input type="number" name="children" class="form-control"
+                               min="0" required>
+                    </div>
+                </div>
 
-            <div class="col-md-3 mb-3">
-                <label class="form-label">Number of Rooms</label>
-                <input type="number" name="numberOfRooms"
-                       class="form-control" min="1" required>
-            </div>
+                <div class="mb-3">
+                    <label class="form-label">Meal Plan</label>
+                    <select name="mealPlan" class="form-select" required>
+                        <option value="">Select Meal Plan</option>
+                        <option value="Room Only">Room Only</option>
+                        <option value="Breakfast">Breakfast</option>
+                        <option value="Half Board">Half Board</option>
+                        <option value="Full Board">Full Board</option>
+                    </select>
+                </div>
 
-            <div class="col-md-12 mb-3">
-                <label class="form-label">Special Request</label>
-                <textarea name="specialRequest"
-                          class="form-control"></textarea>
-            </div>
+                <div class="mb-3">
+                    <label class="form-label">Payment Method</label>
+                    <select name="paymentMethod" class="form-select" required>
+                        <option value="">Select Payment Method</option>
+                        <option value="Cash">Cash</option>
+                        <option value="Credit Card">Credit Card</option>
+                        <option value="Debit Card">Debit Card</option>
+                        <option value="UPI">UPI</option>
+                    </select>
+                </div>
 
-            <div class="col-md-12 mb-3">
-                <label class="form-label">
-                    Upload File (JPEG, TXT, PDF, DOCX)
-                </label>
-                <input type="file"
-                       name="file"
-                       class="form-control"
-                       accept=".jpg,.jpeg,.txt,.pdf,.docx"
-                       required>
-            </div>
+                <div class="mb-3">
+                    <label class="form-label">Special Requests</label>
+                    <textarea name="specialRequests" class="form-control"
+                              rows="3" placeholder="Enter special requests"></textarea>
+                </div>
 
-            <div class="col-md-12 text-center">
-                <button type="submit" class="btn btn-primary">
-                    Submit Booking
-                </button>
+                <div class="mb-3">
+                    <label class="form-label">Address</label>
+                    <textarea name="address" class="form-control"
+                              rows="2" placeholder="Enter address" required></textarea>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">City</label>
+                        <input type="text" name="city" class="form-control"
+                               placeholder="Enter city" required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">State</label>
+                        <input type="text" name="state" class="form-control"
+                               placeholder="Enter state" required>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Pincode</label>
+                    <input type="text" name="pincode" class="form-control"
+                           placeholder="Enter pincode" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">ID Proof Type</label>
+                    <select name="idProofType" class="form-select" required>
+                        <option value="">Select ID Proof</option>
+                        <option value="Aadhaar Card">Aadhaar Card</option>
+                        <option value="Passport">Passport</option>
+                        <option value="Driving Licence">Driving Licence</option>
+                        <option value="Voter ID">Voter ID</option>
+                    </select>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label">Upload ID Proof (JPEG, TXT, PDF, DOCX)</label>
+                    <input type="file" name="file" class="form-control"
+                           accept=".jpg,.jpeg,.txt,.pdf,.docx" required>
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-primary">
+                        Confirm Booking
+                    </button>
+                </div>
+
+            </form>
+
+            <div class="text-center mt-3">
+                <a href="index.html">Back to Home</a>
             </div>
 
         </div>
-
-    </form>
-
-    <div class="text-center mt-3">
-        <a href="index.html">Back to Home</a>
     </div>
-
 </div>
+
 </body>
 </html>

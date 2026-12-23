@@ -1,4 +1,3 @@
-
 package com.xworkz.info;
 
 import javax.servlet.GenericServlet;
@@ -9,55 +8,48 @@ import javax.servlet.annotation.MultipartConfig;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.Part;
+import java.io.File;
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.util.UUID;
 
 @MultipartConfig
 @WebServlet(urlPatterns = "/job", loadOnStartup = 1)
 public class JobApplicationServlet extends GenericServlet {
 
     @Override
-    public void service(ServletRequest request, ServletResponse response)
+    public void service(ServletRequest servletRequest,
+                        ServletResponse servletResponse)
             throws ServletException, IOException {
+
+        HttpServletRequest request = (HttpServletRequest) servletRequest;
 
         String applicantName = request.getParameter("applicantName");
         String email = request.getParameter("email");
         String mobileNumber = request.getParameter("mobileNumber");
-        String alternateMobileNumber = request.getParameter("alternateMobileNumber");
         String dateOfBirth = request.getParameter("dateOfBirth");
         String gender = request.getParameter("gender");
-        String address = request.getParameter("address");
-        String city = request.getParameter("city");
-        String state = request.getParameter("state");
         String qualification = request.getParameter("qualification");
-        String specialization = request.getParameter("specialization");
+        String jobRole = request.getParameter("jobRole");
         String experience = request.getParameter("experience");
-        String applyingPosition = request.getParameter("applyingPosition");
-        String expectedSalary = request.getParameter("expectedSalary");
-        String skills = request.getParameter("skills");
+        String address = request.getParameter("address");
 
-        HttpServletRequest httpServletRequest =
-                (HttpServletRequest) request;
+        System.out.println("Applicant Name: " + applicantName);
+        System.out.println("Email: " + email);
+        System.out.println("Mobile Number: " + mobileNumber);
+        System.out.println("Date of Birth: " + dateOfBirth);
+        System.out.println("Gender: " + gender);
+        System.out.println("Qualification: " + qualification);
+        System.out.println("Job Role: " + jobRole);
+        System.out.println("Experience: " + experience);
+        System.out.println("Address: " + address);
 
-        response.setContentType("text/html");
-        PrintWriter writer = response.getWriter();
-
-        String contentType = httpServletRequest.getContentType();
-
-        if (contentType == null ||
-                !contentType.startsWith("multipart/form-data")) {
-            writer.println("<h2>Please submit the application using job.html.</h2>");
-            return;
-        }
-
-        Part filePart = httpServletRequest.getPart("file");
-
-        if (filePart == null || filePart.getSize() == 0) {
-            writer.println("<h2>Please select a file.</h2>");
-            return;
-        }
+        Part filePart = request.getPart("file");
 
         String fileName = filePart.getSubmittedFileName();
+
+        servletResponse.setContentType("text/html");
+        PrintWriter writer = servletResponse.getWriter();
 
         if (fileName == null || fileName.isEmpty()
                 || !(fileName.toLowerCase().endsWith(".jpg")
@@ -70,28 +62,53 @@ public class JobApplicationServlet extends GenericServlet {
             return;
         }
 
-        System.out.println("Applicant Name: " + applicantName);
-        System.out.println("Email: " + email);
-        System.out.println("Mobile Number: " + mobileNumber);
-        System.out.println("Alternate Mobile Number: " + alternateMobileNumber);
-        System.out.println("Date of Birth: " + dateOfBirth);
-        System.out.println("Gender: " + gender);
-        System.out.println("Address: " + address);
-        System.out.println("City: " + city);
-        System.out.println("State: " + state);
-        System.out.println("Qualification: " + qualification);
-        System.out.println("Specialization: " + specialization);
-        System.out.println("Experience: " + experience);
-        System.out.println("Applying Position: " + applyingPosition);
-        System.out.println("Expected Salary: " + expectedSalary);
-        System.out.println("Skills: " + skills);
-        System.out.println("Uploaded File: " + fileName);
+        String uploadPath = "D:\\uploads";
 
-        writer.println("<html><body>");
-        writer.println("<h2>Job Application Submitted Successfully</h2>");
-        writer.println("<p>Applicant Name: " + applicantName + "</p>");
-        writer.println("<p>Applying Position: " + applyingPosition + "</p>");
-        writer.println("<p>Uploaded File: " + fileName + "</p>");
-        writer.println("</body></html>");
+        File uploadFolder = new File(uploadPath);
+
+        if (!uploadFolder.exists()) {
+            uploadFolder.mkdirs();
+        }
+
+        String extension = fileName.substring(fileName.lastIndexOf("."));
+
+        String uniqueFileName = UUID.randomUUID() + extension;
+
+        String filePath = uploadPath + File.separator + uniqueFileName;
+
+        filePart.write(filePath);
+
+        System.out.println("Uploaded File: " + fileName);
+        System.out.println("Saved Location: " + filePath);
+
+        writer.println("<html>");
+        writer.println("<head>");
+        writer.println("<title>Job Application Status</title>");
+        writer.println("<link href='https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css' rel='stylesheet'>");
+        writer.println("</head>");
+
+        writer.println("<body class='bg-light'>");
+        writer.println("<div class='container mt-5'>");
+        writer.println("<div class='card shadow p-4'>");
+
+        writer.println("<h2 class='text-success text-center'>Job Application Submitted Successfully!</h2>");
+
+        writer.println("<hr>");
+        writer.println("<p><b>Applicant Name:</b> " + applicantName + "</p>");
+        writer.println("<p><b>Email:</b> " + email + "</p>");
+        writer.println("<p><b>Mobile Number:</b> " + mobileNumber + "</p>");
+        writer.println("<p><b>Job Role:</b> " + jobRole + "</p>");
+        writer.println("<p><b>Qualification:</b> " + qualification + "</p>");
+        writer.println("<p><b>Experience:</b> " + experience + "</p>");
+        writer.println("<p><b>Uploaded File:</b> " + fileName + "</p>");
+        writer.println("<p><b>Saved Location:</b> " + uploadPath + "</p>");
+
+        writer.println("<a href='job-application.html' class='btn btn-primary'>Back to Application</a>");
+        writer.println("<a href='index.html' class='btn btn-secondary ms-2'>Home</a>");
+
+        writer.println("</div>");
+        writer.println("</div>");
+        writer.println("</body>");
+        writer.println("</html>");
     }
 }
